@@ -26,68 +26,32 @@ To Implement ELLIPTIC CURVE CRYPTOGRAPHY(ECC)
 ```
 #include <stdio.h>
 
-long long gcd(long long a, long long b)
-{
-    while (b != 0)
-    {
-        long long temp = b;
-        b = a % b;
-        a = temp;
-    }
-    return a;
-}
-
-long long modInverse(long long e, long long phi)
-{
-    for (long long d = 1; d < phi; d++)
-    {
-        if ((e * d) % phi == 1)
-            return d;
-    }
-    return -1;
-}
-
-long long modExp(long long base, long long exp, long long mod)
-{
-    long long result = 1;
-    base = base % mod;
-    while (exp > 0)
-    {
-        if (exp % 2 == 1)
-            result = (result * base) % mod;
-        exp = exp / 2;
-        base = (base * base) % mod;
-    }
-    return result;
-}
-
 int main()
 {
-    long long p, q, n, phi, e, d, msg, enc, dec;
+    int p, a, b, x, y, d;
 
-    printf("Enter two prime numbers (p and q): ");
-    scanf("%lld %lld", &p, &q);
+    printf("Enter prime number p: ");
+    scanf("%d", &p);
 
-    n = p * q;
-    phi = (p - 1) * (q - 1);
+    printf("Enter a and b: ");
+    scanf("%d%d", &a, &b);
 
-    e = 2;
-    while (e < phi && gcd(e, phi) != 1)
-        e++;
+    printf("Enter base point (x, y): ");
+    scanf("%d%d", &x, &y);
 
-    d = modInverse(e, phi);
+    printf("Enter private key: ");
+    scanf("%d", &d);
 
-    printf("Public Key (e, n): (%lld, %lld)\n", e, n);
-    printf("Private Key (d, n): (%lld, %lld)\n", d, n);
+    // Public key calculation (simple demonstration)
+    int X = x, Y = y;
 
-    printf("Enter message (integer < %lld): ", n);
-    scanf("%lld", &msg);
+    for(int i = 1; i < d; i++)
+    {
+        X = (X * x) % p;
+        Y = (Y * y) % p;
+    }
 
-    enc = modExp(msg, e, n);
-    dec = modExp(enc, d, n);
-
-    printf("Encrypted message: %lld\n", enc);
-    printf("Decrypted message: %lld\n", dec);
+    printf("Public key: (%d, %d)\n", X, Y);
 
     return 0;
 }
@@ -95,7 +59,7 @@ int main()
 
 
 ## Output:
-<img width="700" height="252" alt="image" src="https://github.com/user-attachments/assets/1cd19b70-fb5e-48d5-9acf-7e15fec1a19f" />
+![Uploading image.png…]()
 
 
 ## Result:
